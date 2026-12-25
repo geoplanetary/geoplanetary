@@ -6360,6 +6360,60 @@ export interface Locale extends ILocale {
              */
             "sendOnEnter": string;
         };
+        "_lightBox": {
+            /**
+             * 音声に使用するビジュアライザ
+             */
+            "soundVisualization": string;
+            "_soundVisualization": {
+                /**
+                 * Misskey標準
+                 */
+                "default": string;
+                /**
+                 * Milkdrop
+                 */
+                "milkdrop": string;
+            };
+            "_milkdrop": {
+                /**
+                 * このビジュアライザを使用するためには、ブラウザがWebGL2に対応している必要があります。
+                 */
+                "requirementsWarning": string;
+                /**
+                 * Milkdropビジュアライザは激しい光の点滅が発生する場合があります。急激な光に敏感な方、てんかんなどの発作を起こしたことのある方は使用をお控えください。また、視聴の際は十分に明るい環境を確保してください。
+                 */
+                "sensitiveWarning": string;
+                /**
+                 * フレームレート制限
+                 */
+                "framerateLimit": string;
+                /**
+                 * Milkdropビジュアライザのフレームレートの上限を設定します。0で無制限となります。
+                 */
+                "framerateLimitDescription": string;
+                /**
+                 * 多くのプリセットはフレームレートに依存します。フレームレートが高いほど変化が激しいものとなります。
+                 */
+                "framerateLimitNotice": string;
+                /**
+                 * プリセットを変更するまでの長さ
+                 */
+                "cycleDuration": string;
+                /**
+                 * プリセットが自動変更されるまでの時間間隔を設定します。
+                 */
+                "cycleDurationDescription": string;
+                /**
+                 * プリセット変更時のブレンド
+                 */
+                "presetTransitionDuration": string;
+                /**
+                 * プリセットが変更される時に次のプリセットに移行するまでにかかる時間を設定します。
+                 */
+                "presetTransitionDurationDescription": string;
+            };
+        };
     };
     "_preferencesProfile": {
         /**

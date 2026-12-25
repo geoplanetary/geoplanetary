@@ -1,3 +1,10 @@
+## 2026.11.0-geoplanetary.14
+
+### Client
+- Enhance: 音声ファイルのビジュアライゼーションにButterchurnを使用できるように
+	* 点滅の激しいエフェクトを含むため、手動で有効化する必要があります
+
+
 ## 2026.11.0-geoplanetary.13
 
 ### General

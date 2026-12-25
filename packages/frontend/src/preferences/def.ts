@@ -478,6 +478,19 @@ export const PREF_DEF = definePreferences({
 		default: 2 as 0 | 1 | 2 | 3,
 	},
 
+	'lightBox.soundVisualization': {
+		default: 'default' as 'default' | 'milkdrop',
+	},
+	'lightBox.milkdrop.framerateLimit': {
+		default: 24,
+	},
+	'lightBox.milkdrop.cycleDuration': {
+		default: 15.0,
+	},
+	'lightBox.milkdrop.presetTransitionDuration': {
+		default: 2.7,
+	},
+
 	'sound.masterVolume': {
 		default: 0.5,
 	},

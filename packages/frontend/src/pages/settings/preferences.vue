@@ -783,6 +783,75 @@ SPDX-License-Identifier: AGPL-3.0-only
 				</MkFolder>
 			</SearchMarker>
 
+			<template v-if="!useNativeUiForVideoAudioPlayer">
+				<SearchMarker v-slot="slotProps" :keywords="['light', 'box']">
+					<MkFolder :defaultOpen="slotProps.isParentOfTarget">
+						<template #label><SearchLabel>LightBox</SearchLabel><span class="_tips" :style="{verticalAlign: 'middle'}">Geoplanetary unique</span></template>
+						<template #icon><SearchIcon><i class="ti ti-movie"></i></SearchIcon></template>
+
+						<div class="_gaps_m">
+							<div class="_gaps_s">
+								<SearchMarker :keywords="['sound', 'visualization']">
+									<MkPreferenceContainer k="lightBox.soundVisualization">
+										<MkRadios
+											v-model="lightbox.soundVisualization.value"
+											:options="[
+												{ value: 'default', label: i18n.ts._settings._lightBox._soundVisualization.default },
+												{ value: 'milkdrop', label: i18n.ts._settings._lightBox._soundVisualization.milkdrop },
+											]"
+										>
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox.soundVisualization }}</SearchLabel></template>
+										</MkRadios>
+									</MkPreferenceContainer>
+								</SearchMarker>
+							</div>
+							<div v-if="lightbox.soundVisualization.value === 'milkdrop'" class="_gaps_s">
+								<SearchMarker :keywords="['milkdrop', 'framerate', 'limit']">
+									<MkPreferenceContainer k="lightBox.milkdrop.framerateLimit">
+										<MkRange v-model="lightbox.milkdrop.framerateLimit.value" :min="0" :max="240" :step="4">
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.framerateLimit }}</SearchLabel></template>
+											<template #caption>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.framerateLimitDescription }}</div>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.framerateLimitNotice }}</div>
+											</template>
+										</MkRange>
+									</MkPreferenceContainer>
+								</SearchMarker>
+								<SearchMarker :keywords="['milkdrop', 'preset', 'cycle', 'duration']">
+									<MkPreferenceContainer k="lightBox.milkdrop.cycleDuration">
+										<MkRange v-model="lightbox.milkdrop.cycleDuration.value" :min="5" :max="60" :step="0.2">
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.cycleDuration }}</SearchLabel></template>
+											<template #caption>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.cycleDurationDescription }}</div>
+											</template>
+										</MkRange>
+									</MkPreferenceContainer>
+								</SearchMarker>
+								<SearchMarker :keywords="['milkdrop', 'preset', 'transition', 'duration']">
+									<MkPreferenceContainer k="lightBox.milkdrop.presetTransitionDuration">
+										<MkRange v-model="lightbox.milkdrop.presetTransitionDuration.value" :min="0" :max="60" :step="0.2">
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.presetTransitionDuration }}</SearchLabel></template>
+											<template #caption>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.presetTransitionDurationDescription }}</div>
+											</template>
+										</MkRange>
+									</MkPreferenceContainer>
+								</SearchMarker>
+								<MkInfo warn>
+									<div class="_gaps_s">
+										<div>{{ i18n.ts._settings._lightBox._milkdrop.requirementsWarning }}</div>
+										<div>{{ i18n.ts._settings._lightBox._milkdrop.sensitiveWarning }}</div>
+									</div>
+								</MkInfo>
+								<MkInfo>
+									Powered by <a href="https://butterchurnviz.com/" target="_blank">Butterchurn</a>
+								</MkInfo>
+							</div>
+						</div>
+					</MkFolder>
+				</SearchMarker>
+			</template>
+
 			<SearchMarker v-slot="slotProps" :keywords="['other']">
 				<MkFolder :defaultOpen="slotProps.isParentOfTarget">
 					<template #label><SearchLabel>{{ i18n.ts.other }}</SearchLabel></template>
@@ -1005,6 +1074,15 @@ const useNativeUiForVideoAudioPlayer = prefer.model('useNativeUiForVideoAudioPla
 const contextMenu = prefer.model('contextMenu');
 const menuStyle = prefer.model('menuStyle');
 const makeEveryTextElementsSelectable = prefer.model('makeEveryTextElementsSelectable');
+
+const lightbox = {
+	soundVisualization: prefer.model('lightBox.soundVisualization'),
+	milkdrop: {
+		framerateLimit: prefer.model('lightBox.milkdrop.framerateLimit'),
+		cycleDuration: prefer.model('lightBox.milkdrop.cycleDuration'),
+		presetTransitionDuration: prefer.model('lightBox.milkdrop.presetTransitionDuration'),
+	},
+};
 
 const fontSize = ref(miLocalStorage.getItem('fontSize') as '1' | '2' | '3' | null);
 const useSystemFont = ref(miLocalStorage.getItem('useSystemFont') != null);
