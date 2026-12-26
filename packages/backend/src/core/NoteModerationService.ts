@@ -455,7 +455,7 @@ export class NoteModerationService implements OnApplicationShutdown {
 	public async getUserMutedFlagIds(userId: model.MiUser['id'] | null | undefined): Promise<Set<model.MiNoteFlag['id']>> {
 		const flags = (await this.getAllFlags()).filter(f => f.isPublic);
 		const flagIds = new Set(flags.map(f => f.id));
-		const getDefault = () => flags.filter(f => f.policies.defaultMuted).map(f => f.id);
+		const getDefault = () => flags.filter(f => f.policies.defaultMuted && !f.policies.defaultMuted.useDefault && f.policies.defaultMuted.value).map(f => f.id);
 		if (!userId) return new Set(getDefault());
 		const user = await this.cacheService.findUserById(userId);
 		if (user.host !== null) return new Set(getDefault());
