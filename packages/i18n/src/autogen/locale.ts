@@ -6425,6 +6425,14 @@ export interface Locale extends ILocale {
                  */
                 "canvasSizeDescription": string;
                 /**
+                 * メッシュサイズ
+                 */
+                "meshSize": string;
+                /**
+                 * 内部で使用されるメッシュの大きさを設定します。
+                 */
+                "meshSizeDescription": string;
+                /**
                  * プリセットを変更するまでの長さ
                  */
                 "cycleDuration": string;

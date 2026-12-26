@@ -217,6 +217,8 @@ const audioGraph = new class {
 			this.visCtx = butterchurn.default.createVisualizer(this.audioCtx, el, {
 				width: canvasManager.width.value,
 				height: canvasManager.height.value,
+				mesh_width: prefer.s['lightBox.milkdrop.meshSize'] * 4,
+				mesh_height: prefer.s['lightBox.milkdrop.meshSize'] * 3,
 			});
 			canvasManager.scalechanged((w, h) => {
 				this.visCtx?.setRendererSize(w, h);

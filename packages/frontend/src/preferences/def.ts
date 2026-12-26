@@ -490,6 +490,9 @@ export const PREF_DEF = definePreferences({
 	'lightBox.milkdrop.canvasSize': {
 		default: 60,
 	},
+	'lightBox.milkdrop.meshSize': {
+		default: 12,
+	},
 	'lightBox.milkdrop.cycleDuration': {
 		default: 15.0,
 	},

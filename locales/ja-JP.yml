@@ -1619,6 +1619,8 @@ _settings:
       framerateLimitNotice: "多くのプリセットはフレームレートに依存します。フレームレートが高いほど変化が激しいものとなります。"
       canvasSize: "キャンバスの大きさ"
       canvasSizeDescription: "レンダリングするキャンバスの大きさを設定します。"
+      meshSize: "メッシュサイズ"
+      meshSizeDescription: "内部で使用されるメッシュの大きさを設定します。"
       cycleDuration: "プリセットを変更するまでの長さ"
       cycleDurationDescription: "プリセットが自動変更されるまでの時間間隔を設定します。"
       presetTransitionDuration: "プリセット変更時のブレンド"

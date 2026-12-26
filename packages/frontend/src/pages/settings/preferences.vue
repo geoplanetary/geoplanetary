@@ -822,6 +822,16 @@ SPDX-License-Identifier: AGPL-3.0-only
 										</MkRange>
 									</MkPreferenceContainer>
 								</SearchMarker>
+								<SearchMarker :keywords="['milkdrop', 'mesh', 'size']">
+									<MkPreferenceContainer k="lightBox.milkdrop.meshSize">
+										<MkRange v-model="lightbox.milkdrop.meshSize.value.value" :min="0" :max="40" :step="1" :textConverter="lightbox.milkdrop.meshSize.text">
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.meshSize }}</SearchLabel></template>
+											<template #caption>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.meshSizeDescription }}</div>
+											</template>
+										</MkRange>
+									</MkPreferenceContainer>
+								</SearchMarker>
 								<SearchMarker :keywords="['milkdrop', 'framerate', 'limit']">
 									<MkPreferenceContainer k="lightBox.milkdrop.framerateLimit">
 										<MkRange v-model="lightbox.milkdrop.framerateLimit.value" :min="0" :max="240" :step="4">
@@ -1125,6 +1135,36 @@ const lightbox = {
 				text(v: number) {
 					const rv = dec(v);
 					return `${rv * 16}x${rv * 9}`;
+				},
+			};
+		})(),
+		meshSize: (() => {
+			const enc = (v: number) => {
+				const exp = (() => {
+					let n = 0;
+					let tv = (v / 8) | 0;
+					while (tv > 1) {
+						++n;
+						tv >>= 1;
+					}
+					return n;
+				})();
+				return exp * 8 + (v / (2 ** exp)) - 8;
+			};
+			const dec = (v: number) => {
+				const exp = (v / 8) | 0;
+				const r = v % 8;
+				return (2 ** exp) * (r + 8);
+			};
+			const b = prefer.model('lightBox.milkdrop.meshSize');
+			return {
+				value: computed({
+					get() { return enc(b.value); },
+					set(v: number) { b.value = dec(v); },
+				}),
+				text(v: number) {
+					const rv = dec(v);
+					return `${rv * 4}x${rv * 3}`;
 				},
 			};
 		})(),
