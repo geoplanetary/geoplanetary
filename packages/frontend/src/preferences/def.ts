@@ -481,22 +481,22 @@ export const PREF_DEF = definePreferences({
 		default: 2 as 0 | 1 | 2 | 3,
 	},
 
-	'lightBox.soundVisualization': {
+	'lightbox.soundVisualization': {
 		default: 'default' as 'default' | 'milkdrop',
 	},
-	'lightBox.milkdrop.framerateLimit': {
+	'lightbox.milkdrop.framerateLimit': {
 		default: 24,
 	},
-	'lightBox.milkdrop.canvasSize': {
+	'lightbox.milkdrop.canvasSize': {
 		default: 60,
 	},
-	'lightBox.milkdrop.meshSize': {
+	'lightbox.milkdrop.meshSize': {
 		default: 12,
 	},
-	'lightBox.milkdrop.cycleDuration': {
+	'lightbox.milkdrop.cycleDuration': {
 		default: 15.0,
 	},
-	'lightBox.milkdrop.presetTransitionDuration': {
+	'lightbox.milkdrop.presetTransitionDuration': {
 		default: 2.7,
 	},
 

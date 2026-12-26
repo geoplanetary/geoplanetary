@@ -107,7 +107,7 @@ const audioElManager = (() => {
 })();
 const canvasEl = useTemplateRef('canvasEl');
 const canvasManager = (() => {
-	const canvasSize = ref(prefer.s['lightBox.milkdrop.canvasSize']);
+	const canvasSize = ref(prefer.s['lightbox.milkdrop.canvasSize']);
 	const canvasWidth = computed(() => canvasSize.value * 16);
 	const canvasHeight = computed(() => canvasSize.value * 9);
 	const onCanvasSizeChanged = ref<(width: number, height: number) => void | undefined>();
@@ -217,8 +217,8 @@ const audioGraph = new class {
 			this.visCtx = butterchurn.default.createVisualizer(this.audioCtx, el, {
 				width: canvasManager.width.value,
 				height: canvasManager.height.value,
-				mesh_width: prefer.s['lightBox.milkdrop.meshSize'] * 4,
-				mesh_height: prefer.s['lightBox.milkdrop.meshSize'] * 3,
+				mesh_width: prefer.s['lightbox.milkdrop.meshSize'] * 4,
+				mesh_height: prefer.s['lightbox.milkdrop.meshSize'] * 3,
 			});
 			canvasManager.scalechanged((w, h) => {
 				this.visCtx?.setRendererSize(w, h);
@@ -228,15 +228,15 @@ const audioGraph = new class {
 				this.visCtx.connectAudio(this.audioSource);
 			}
 			this.animator.setFramerateLimit((() => {
-				const p = prefer.s['lightBox.milkdrop.framerateLimit'];
+				const p = prefer.s['lightbox.milkdrop.framerateLimit'];
 				return Number.isFinite(p) && p > 0 ? p : Number.POSITIVE_INFINITY;
 			})());
 			this.animator.start();
 			this.presetSelector.onPresetChanged((p, d) => {
 				this.visCtx?.loadPreset(p, d);
 			});
-			this.presetSelector.setPresetCycleTransition(prefer.s['lightBox.milkdrop.presetTransitionDuration'] * 1000);
-			this.presetSelector.setPresetCycleTime(prefer.s['lightBox.milkdrop.cycleDuration'] * 1000);
+			this.presetSelector.setPresetCycleTransition(prefer.s['lightbox.milkdrop.presetTransitionDuration'] * 1000);
+			this.presetSelector.setPresetCycleTime(prefer.s['lightbox.milkdrop.cycleDuration'] * 1000);
 		} catch (err) {
 			console.error('Visualizer: Failed to initialize butterchurn\n', err);
 		}
