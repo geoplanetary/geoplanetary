@@ -8,8 +8,8 @@ SPDX-License-Identifier: AGPL-3.0-only
 	<!-- keyを変えて要素ごと作り直すことで、AudioContextに繋いだ要素を確実に切り離す (onLoadErrorを参照) -->
 	<audio v-bind="audioElManager.props.value" ref="audioEl"></audio>
 	<canvas
-		ref="canvasEl" width="1600" height="900" data-gallery-click-action="media" :class="$style.visualizer"
-		v-bind="$attrs"
+		ref="canvasEl" :width="canvasManager.width.value" :height="canvasManager.height.value"
+		data-gallery-click-action="media" :class="$style.visualizer" v-bind="$attrs"
 	></canvas>
 	<div v-if="!isPlaying" :class="$style.playIconWrapper">
 		<div :class="$style.playIcon">
@@ -26,6 +26,7 @@ import { Visualizer } from 'butterchurn';
 import butterchurnPresets from 'butterchurn-presets';
 import type { AudioHTMLAttributes } from 'vue';
 import type { Content } from '@/components/MkLightbox.item.vue';
+import type number from '@/filters/number';
 import { prefer } from '@/preferences.js';
 
 // クリック等のフォールスルーはキャンバスに渡す (ルートは全面を覆うので、その外側は背景として扱わせる)
@@ -105,6 +106,21 @@ const audioElManager = (() => {
 	};
 })();
 const canvasEl = useTemplateRef('canvasEl');
+const canvasManager = (() => {
+	const canvasSize = ref(prefer.s['lightBox.milkdrop.canvasSize']);
+	const canvasWidth = computed(() => canvasSize.value * 16);
+	const canvasHeight = computed(() => canvasSize.value * 9);
+	const onCanvasSizeChanged = ref<(width: number, height: number) => void | undefined>();
+	watch(canvasSize, () => {
+		onCanvasSizeChanged.value?.(canvasWidth.value, canvasHeight.value);
+	});
+	return {
+		scale: canvasSize,
+		width: canvasWidth,
+		height: canvasHeight,
+		scalechanged(handler: (width: number, height: number) => void) { onCanvasSizeChanged.value = handler; },
+	};
+})();
 
 const audioGraph = new class {
 	private audioCtx: AudioContext | undefined;
@@ -199,8 +215,11 @@ const audioGraph = new class {
 		}
 		try {
 			this.visCtx = butterchurn.default.createVisualizer(this.audioCtx, el, {
-				width: 1600,
-				height: 900,
+				width: canvasManager.width.value,
+				height: canvasManager.height.value,
+			});
+			canvasManager.scalechanged((w, h) => {
+				this.visCtx?.setRendererSize(w, h);
 			});
 			this.visCtx.loadPreset(this.presetSelector.getPreset());
 			if (this.audioSource) {

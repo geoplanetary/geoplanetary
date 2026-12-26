@@ -6417,6 +6417,14 @@ export interface Locale extends ILocale {
                  */
                 "framerateLimitNotice": string;
                 /**
+                 * キャンバスの大きさ
+                 */
+                "canvasSize": string;
+                /**
+                 * レンダリングするキャンバスの大きさを設定します。
+                 */
+                "canvasSizeDescription": string;
+                /**
                  * プリセットを変更するまでの長さ
                  */
                 "cycleDuration": string;

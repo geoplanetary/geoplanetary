@@ -804,8 +804,24 @@ SPDX-License-Identifier: AGPL-3.0-only
 										</MkRadios>
 									</MkPreferenceContainer>
 								</SearchMarker>
+								<MkInfo v-if="lightbox.soundVisualization.value === 'milkdrop'" warn>
+									<div class="_gaps_s">
+										<div>{{ i18n.ts._settings._lightBox._milkdrop.requirementsWarning }}</div>
+										<div>{{ i18n.ts._settings._lightBox._milkdrop.sensitiveWarning }}</div>
+									</div>
+								</MkInfo>
 							</div>
 							<div v-if="lightbox.soundVisualization.value === 'milkdrop'" class="_gaps_s">
+								<SearchMarker :keywords="['milkdrop', 'canvas', 'size']">
+									<MkPreferenceContainer k="lightBox.milkdrop.canvasSize">
+										<MkRange v-model="lightbox.milkdrop.canvasSize.value.value" :min="0" :max="48" :step="1" :textConverter="lightbox.milkdrop.canvasSize.text">
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.canvasSize }}</SearchLabel></template>
+											<template #caption>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.canvasSizeDescription }}</div>
+											</template>
+										</MkRange>
+									</MkPreferenceContainer>
+								</SearchMarker>
 								<SearchMarker :keywords="['milkdrop', 'framerate', 'limit']">
 									<MkPreferenceContainer k="lightBox.milkdrop.framerateLimit">
 										<MkRange v-model="lightbox.milkdrop.framerateLimit.value" :min="0" :max="240" :step="4">
@@ -837,12 +853,6 @@ SPDX-License-Identifier: AGPL-3.0-only
 										</MkRange>
 									</MkPreferenceContainer>
 								</SearchMarker>
-								<MkInfo warn>
-									<div class="_gaps_s">
-										<div>{{ i18n.ts._settings._lightBox._milkdrop.requirementsWarning }}</div>
-										<div>{{ i18n.ts._settings._lightBox._milkdrop.sensitiveWarning }}</div>
-									</div>
-								</MkInfo>
 								<MkInfo>
 									Powered by <a href="https://butterchurnviz.com/" target="_blank">Butterchurn</a>
 								</MkInfo>
@@ -1088,6 +1098,36 @@ const lightbox = {
 	soundVisualization: prefer.model('lightBox.soundVisualization'),
 	milkdrop: {
 		framerateLimit: prefer.model('lightBox.milkdrop.framerateLimit'),
+		canvasSize: (() => {
+			const enc = (v: number) => {
+				const exp = (() => {
+					let n = 0;
+					let tv = (v / 8) | 0;
+					while (tv > 1) {
+						++n;
+						tv >>= 1;
+					}
+					return n;
+				})();
+				return exp * 8 + (v / (2 ** exp)) - 8;
+			};
+			const dec = (v: number) => {
+				const exp = (v / 8) | 0;
+				const r = v % 8;
+				return (2 ** exp) * (r + 8);
+			};
+			const b = prefer.model('lightBox.milkdrop.canvasSize');
+			return {
+				value: computed({
+					get() { return enc(b.value); },
+					set(v: number) { b.value = dec(v); },
+				}),
+				text(v: number) {
+					const rv = dec(v);
+					return `${rv * 16}x${rv * 9}`;
+				},
+			};
+		})(),
 		cycleDuration: prefer.model('lightBox.milkdrop.cycleDuration'),
 		presetTransitionDuration: prefer.model('lightBox.milkdrop.presetTransitionDuration'),
 	},

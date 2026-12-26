@@ -487,6 +487,9 @@ export const PREF_DEF = definePreferences({
 	'lightBox.milkdrop.framerateLimit': {
 		default: 24,
 	},
+	'lightBox.milkdrop.canvasSize': {
+		default: 60,
+	},
 	'lightBox.milkdrop.cycleDuration': {
 		default: 15.0,
 	},
