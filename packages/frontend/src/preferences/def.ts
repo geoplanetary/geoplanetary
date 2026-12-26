@@ -357,6 +357,9 @@ export const PREF_DEF = definePreferences({
 	autoplayEmbededPlayerOfUrlPreview: {
 		default: true,
 	},
+	expandUrlPreviewAutomatically: {
+		default: false,
+	},
 	hemisphere: {
 		default: hemisphere as 'N' | 'S',
 	},
@@ -476,6 +479,25 @@ export const PREF_DEF = definePreferences({
 	},
 	defaultVideoCompressionLevel: {
 		default: 2 as 0 | 1 | 2 | 3,
+	},
+
+	'lightBox.soundVisualization': {
+		default: 'default' as 'default' | 'milkdrop',
+	},
+	'lightBox.milkdrop.framerateLimit': {
+		default: 24,
+	},
+	'lightBox.milkdrop.canvasSize': {
+		default: 60,
+	},
+	'lightBox.milkdrop.meshSize': {
+		default: 12,
+	},
+	'lightBox.milkdrop.cycleDuration': {
+		default: 15.0,
+	},
+	'lightBox.milkdrop.presetTransitionDuration': {
+		default: 2.7,
 	},
 
 	'sound.masterVolume': {

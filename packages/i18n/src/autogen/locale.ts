@@ -1449,6 +1449,10 @@ export interface Locale extends ILocale {
      */
     "hasChildFilesOrFolders": string;
     /**
+     * このフォルダは既定アップロード先に指定されています。削除すると、既定アップロード先は解除され、ファイルはルートにアップロードされます。
+     */
+    "uploadFolderDeletionConfirm": string;
+    /**
      * URLをコピー
      */
     "copyUrl": string;
@@ -4121,6 +4125,10 @@ export interface Locale extends ILocale {
      */
     "cannotUploadBecauseUnallowedFileType": string;
     /**
+     * アップロード先のフォルダが見つかりません。既定アップロード先の設定を確認してください。
+     */
+    "cannotUploadBecauseNoSuchFolder": string;
+    /**
      * ベータ
      */
     "beta": string;
@@ -5282,6 +5290,10 @@ export interface Locale extends ILocale {
      */
     "noDescription": string;
     /**
+     * 一度に選択できるファイルは{max}件までです
+     */
+    "driveFileSelectionLimitReached": ParameterizedString<"max">;
+    /**
      * フォローの際常に確認する
      */
     "alwaysConfirmFollow": string;
@@ -5874,6 +5886,10 @@ export interface Locale extends ILocale {
          */
         "borderThickness": string;
         /**
+         * 角丸
+         */
+        "borderRadius": string;
+        /**
          * ラベルの幅
          */
         "labelThickness": string;
@@ -6350,6 +6366,10 @@ export interface Locale extends ILocale {
          * URLプレビューの埋め込みプレイヤーを自動再生
          */
         "autoplayEmbededPlayerOfUrlPreview": string;
+        /**
+         * URLプレビューを自動展開
+         */
+        "expandUrlPreviewAutomatically": string;
         "_chat": {
             /**
              * 送信者の名前を表示
@@ -6359,6 +6379,76 @@ export interface Locale extends ILocale {
              * Enterで送信
              */
             "sendOnEnter": string;
+        };
+        "_lightBox": {
+            /**
+             * 音声に使用するビジュアライザ
+             */
+            "soundVisualization": string;
+            "_soundVisualization": {
+                /**
+                 * Misskey標準
+                 */
+                "default": string;
+                /**
+                 * Milkdrop
+                 */
+                "milkdrop": string;
+            };
+            "_milkdrop": {
+                /**
+                 * このビジュアライザを使用するためには、ブラウザがWebGL2に対応している必要があります。
+                 */
+                "requirementsWarning": string;
+                /**
+                 * Milkdropビジュアライザは激しい光の点滅が発生する場合があります。急激な光に敏感な方、てんかんなどの発作を起こしたことのある方は使用をお控えください。また、視聴の際は十分に明るい環境を確保してください。
+                 */
+                "sensitiveWarning": string;
+                /**
+                 * フレームレート制限
+                 */
+                "framerateLimit": string;
+                /**
+                 * Milkdropビジュアライザのフレームレートの上限を設定します。0で無制限となります。
+                 */
+                "framerateLimitDescription": string;
+                /**
+                 * 多くのプリセットはフレームレートに依存します。フレームレートが高いほど変化が激しいものとなります。
+                 */
+                "framerateLimitNotice": string;
+                /**
+                 * キャンバスの大きさ
+                 */
+                "canvasSize": string;
+                /**
+                 * レンダリングするキャンバスの大きさを設定します。
+                 */
+                "canvasSizeDescription": string;
+                /**
+                 * メッシュサイズ
+                 */
+                "meshSize": string;
+                /**
+                 * 内部で使用されるメッシュの大きさを設定します。
+                 */
+                "meshSizeDescription": string;
+                /**
+                 * プリセットを変更するまでの長さ
+                 */
+                "cycleDuration": string;
+                /**
+                 * プリセットが自動変更されるまでの時間間隔を設定します。
+                 */
+                "cycleDurationDescription": string;
+                /**
+                 * プリセット変更時のブレンド
+                 */
+                "presetTransitionDuration": string;
+                /**
+                 * プリセットが変更される時に次のプリセットに移行するまでにかかる時間を設定します。
+                 */
+                "presetTransitionDurationDescription": string;
+            };
         };
     };
     "_preferencesProfile": {
@@ -13789,6 +13879,14 @@ export interface Locale extends ILocale {
              */
             "pixelate": string;
             /**
+             * ビネット
+             */
+            "vignette": string;
+            /**
+             * ブルーム
+             */
+            "bloom": string;
+            /**
              * 色調補正
              */
             "colorAdjust": string;
@@ -13870,6 +13968,10 @@ export interface Locale extends ILocale {
              * 不透明度
              */
             "opacity": string;
+            /**
+             * 加算合成
+             */
+            "additiveBlend": string;
             /**
              * 正規化
              */

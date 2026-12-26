@@ -783,6 +783,95 @@ SPDX-License-Identifier: AGPL-3.0-only
 				</MkFolder>
 			</SearchMarker>
 
+			<template v-if="!useNativeUiForVideoAudioPlayer">
+				<SearchMarker v-slot="slotProps" :keywords="['light', 'box']">
+					<MkFolder :defaultOpen="slotProps.isParentOfTarget">
+						<template #label><SearchLabel>LightBox</SearchLabel><span class="_tips" :style="{verticalAlign: 'middle'}">Geoplanetary unique</span></template>
+						<template #icon><SearchIcon><i class="ti ti-movie"></i></SearchIcon></template>
+
+						<div class="_gaps_m">
+							<div class="_gaps_s">
+								<SearchMarker :keywords="['sound', 'visualization']">
+									<MkPreferenceContainer k="lightBox.soundVisualization">
+										<MkRadios
+											v-model="lightbox.soundVisualization.value"
+											:options="[
+												{ value: 'default', label: i18n.ts._settings._lightBox._soundVisualization.default },
+												{ value: 'milkdrop', label: i18n.ts._settings._lightBox._soundVisualization.milkdrop },
+											]"
+										>
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox.soundVisualization }}</SearchLabel></template>
+										</MkRadios>
+									</MkPreferenceContainer>
+								</SearchMarker>
+								<MkInfo v-if="lightbox.soundVisualization.value === 'milkdrop'" warn>
+									<div class="_gaps_s">
+										<div>{{ i18n.ts._settings._lightBox._milkdrop.requirementsWarning }}</div>
+										<div>{{ i18n.ts._settings._lightBox._milkdrop.sensitiveWarning }}</div>
+									</div>
+								</MkInfo>
+							</div>
+							<div v-if="lightbox.soundVisualization.value === 'milkdrop'" class="_gaps_s">
+								<SearchMarker :keywords="['milkdrop', 'canvas', 'size']">
+									<MkPreferenceContainer k="lightBox.milkdrop.canvasSize">
+										<MkRange v-model="lightbox.milkdrop.canvasSize.value.value" :min="0" :max="48" :step="1" :textConverter="lightbox.milkdrop.canvasSize.text">
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.canvasSize }}</SearchLabel></template>
+											<template #caption>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.canvasSizeDescription }}</div>
+											</template>
+										</MkRange>
+									</MkPreferenceContainer>
+								</SearchMarker>
+								<SearchMarker :keywords="['milkdrop', 'mesh', 'size']">
+									<MkPreferenceContainer k="lightBox.milkdrop.meshSize">
+										<MkRange v-model="lightbox.milkdrop.meshSize.value.value" :min="0" :max="40" :step="1" :textConverter="lightbox.milkdrop.meshSize.text">
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.meshSize }}</SearchLabel></template>
+											<template #caption>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.meshSizeDescription }}</div>
+											</template>
+										</MkRange>
+									</MkPreferenceContainer>
+								</SearchMarker>
+								<SearchMarker :keywords="['milkdrop', 'framerate', 'limit']">
+									<MkPreferenceContainer k="lightBox.milkdrop.framerateLimit">
+										<MkRange v-model="lightbox.milkdrop.framerateLimit.value" :min="0" :max="240" :step="4">
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.framerateLimit }}</SearchLabel></template>
+											<template #caption>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.framerateLimitDescription }}</div>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.framerateLimitNotice }}</div>
+											</template>
+										</MkRange>
+									</MkPreferenceContainer>
+								</SearchMarker>
+								<SearchMarker :keywords="['milkdrop', 'preset', 'cycle', 'duration']">
+									<MkPreferenceContainer k="lightBox.milkdrop.cycleDuration">
+										<MkRange v-model="lightbox.milkdrop.cycleDuration.value" :min="5" :max="60" :step="0.2">
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.cycleDuration }}</SearchLabel></template>
+											<template #caption>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.cycleDurationDescription }}</div>
+											</template>
+										</MkRange>
+									</MkPreferenceContainer>
+								</SearchMarker>
+								<SearchMarker :keywords="['milkdrop', 'preset', 'transition', 'duration']">
+									<MkPreferenceContainer k="lightBox.milkdrop.presetTransitionDuration">
+										<MkRange v-model="lightbox.milkdrop.presetTransitionDuration.value" :min="0" :max="60" :step="0.2">
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.presetTransitionDuration }}</SearchLabel></template>
+											<template #caption>
+												<div>{{ i18n.ts._settings._lightBox._milkdrop.presetTransitionDurationDescription }}</div>
+											</template>
+										</MkRange>
+									</MkPreferenceContainer>
+								</SearchMarker>
+								<MkInfo>
+									Powered by <a href="https://butterchurnviz.com/" target="_blank">Butterchurn</a>
+								</MkInfo>
+							</div>
+						</div>
+					</MkFolder>
+				</SearchMarker>
+			</template>
+
 			<SearchMarker v-slot="slotProps" :keywords="['other']">
 				<MkFolder :defaultOpen="slotProps.isParentOfTarget">
 					<template #label><SearchLabel>{{ i18n.ts.other }}</SearchLabel></template>
@@ -802,6 +891,14 @@ SPDX-License-Identifier: AGPL-3.0-only
 								<MkPreferenceContainer k="autoplayEmbededPlayerOfUrlPreview">
 									<MkSwitch v-model="autoplayEmbededPlayerOfUrlPreview">
 										<template #label><SearchLabel>{{ i18n.ts._settings.autoplayEmbededPlayerOfUrlPreview }}</SearchLabel></template>
+									</MkSwitch>
+								</MkPreferenceContainer>
+							</SearchMarker>
+
+							<SearchMarker :keywords="['url', 'preview', 'expand', 'player', 'embed']">
+								<MkPreferenceContainer k="expandUrlPreviewAutomatically">
+									<MkSwitch v-model="expandUrlPreviewAutomatically">
+										<template #label><SearchLabel>{{ i18n.ts._settings.expandUrlPreviewAutomatically }}</SearchLabel></template>
 									</MkSwitch>
 								</MkPreferenceContainer>
 							</SearchMarker>
@@ -983,6 +1080,7 @@ const reactionsDisplaySize = prefer.model('reactionsDisplaySize');
 const limitWidthOfReaction = prefer.model('limitWidthOfReaction');
 const squareAvatars = prefer.model('squareAvatars');
 const autoplayEmbededPlayerOfUrlPreview = prefer.model('autoplayEmbededPlayerOfUrlPreview');
+const expandUrlPreviewAutomatically = prefer.model('expandUrlPreviewAutomatically');
 const enableSeasonalScreenEffect = prefer.model('enableSeasonalScreenEffect');
 const showAvatarDecorations = prefer.model('showAvatarDecorations');
 const nsfw = prefer.model('nsfw');
@@ -1005,6 +1103,75 @@ const useNativeUiForVideoAudioPlayer = prefer.model('useNativeUiForVideoAudioPla
 const contextMenu = prefer.model('contextMenu');
 const menuStyle = prefer.model('menuStyle');
 const makeEveryTextElementsSelectable = prefer.model('makeEveryTextElementsSelectable');
+
+const lightbox = {
+	soundVisualization: prefer.model('lightBox.soundVisualization'),
+	milkdrop: {
+		framerateLimit: prefer.model('lightBox.milkdrop.framerateLimit'),
+		canvasSize: (() => {
+			const enc = (v: number) => {
+				const exp = (() => {
+					let n = 0;
+					let tv = (v / 8) | 0;
+					while (tv > 1) {
+						++n;
+						tv >>= 1;
+					}
+					return n;
+				})();
+				return exp * 8 + (v / (2 ** exp)) - 8;
+			};
+			const dec = (v: number) => {
+				const exp = (v / 8) | 0;
+				const r = v % 8;
+				return (2 ** exp) * (r + 8);
+			};
+			const b = prefer.model('lightBox.milkdrop.canvasSize');
+			return {
+				value: computed({
+					get() { return enc(b.value); },
+					set(v: number) { b.value = dec(v); },
+				}),
+				text(v: number) {
+					const rv = dec(v);
+					return `${rv * 16}x${rv * 9}`;
+				},
+			};
+		})(),
+		meshSize: (() => {
+			const enc = (v: number) => {
+				const exp = (() => {
+					let n = 0;
+					let tv = (v / 8) | 0;
+					while (tv > 1) {
+						++n;
+						tv >>= 1;
+					}
+					return n;
+				})();
+				return exp * 8 + (v / (2 ** exp)) - 8;
+			};
+			const dec = (v: number) => {
+				const exp = (v / 8) | 0;
+				const r = v % 8;
+				return (2 ** exp) * (r + 8);
+			};
+			const b = prefer.model('lightBox.milkdrop.meshSize');
+			return {
+				value: computed({
+					get() { return enc(b.value); },
+					set(v: number) { b.value = dec(v); },
+				}),
+				text(v: number) {
+					const rv = dec(v);
+					return `${rv * 4}x${rv * 3}`;
+				},
+			};
+		})(),
+		cycleDuration: prefer.model('lightBox.milkdrop.cycleDuration'),
+		presetTransitionDuration: prefer.model('lightBox.milkdrop.presetTransitionDuration'),
+	},
+};
 
 const fontSize = ref(miLocalStorage.getItem('fontSize') as '1' | '2' | '3' | null);
 const useSystemFont = ref(miLocalStorage.getItem('useSystemFont') != null);
