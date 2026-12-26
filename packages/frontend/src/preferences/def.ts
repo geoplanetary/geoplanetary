@@ -261,6 +261,12 @@ export const PREF_DEF = definePreferences({
 	showFixedPostFormInChannel: {
 		default: false,
 	},
+	postformRemainCharacterDisplay: {
+		default: 'meter' as 'counter' | 'counterLegacy' | 'meter',
+	},
+	postformPreviewBackgroundStyle: {
+		default: 'darken' as 'darken' | 'obliqueStripe' | 'plain',
+	},
 	enableInfiniteScroll: {
 		default: true,
 	},
@@ -298,6 +304,9 @@ export const PREF_DEF = definePreferences({
 		default: 2,
 	},
 	showNoteActionsOnlyHover: {
+		default: false,
+	},
+	overflowLongNotes: {
 		default: false,
 	},
 	showClipButtonInNoteFooter: {
@@ -470,6 +479,19 @@ export const PREF_DEF = definePreferences({
 	},
 	defaultVideoCompressionLevel: {
 		default: 2 as 0 | 1 | 2 | 3,
+	},
+
+	'lightBox.soundVisualization': {
+		default: 'default' as 'default' | 'milkdrop',
+	},
+	'lightBox.milkdrop.framerateLimit': {
+		default: 24,
+	},
+	'lightBox.milkdrop.cycleDuration': {
+		default: 15.0,
+	},
+	'lightBox.milkdrop.presetTransitionDuration': {
+		default: 2.7,
 	},
 
 	'sound.masterVolume': {

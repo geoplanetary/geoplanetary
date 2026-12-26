@@ -104,7 +104,7 @@ export class ApiServerService {
 				}>({
 					method: ['GET', 'POST'],
 					url: '/' + endpoint.name,
-					bodyLimit: 1024 * 1024,
+					bodyLimit: 16 * 1024 * 1024,
 					handler: async (request, reply) => {
 						if (request.method === 'GET' && !endpoint.meta.allowGet) {
 							reply.code(405);

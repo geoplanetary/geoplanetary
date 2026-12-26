@@ -111,6 +111,15 @@ SPDX-License-Identifier: AGPL-3.0-only
 								@loadedmetadata="originalContentLoaded = true"
 							></audio>
 						</div>
+						<XAudioButterchurn
+							v-else-if="content.type === 'audio' && !prefer.s.useNativeUiForVideoAudioPlayer && prefer.s['lightBox.soundVisualization'] === 'milkdrop'"
+							ref="audioButterchurn"
+							:content="content"
+							:isPlaying="isMediaPlaying"
+							:volume="volume"
+							@click.stop="onMediaClick"
+							@loadedmetadata="originalContentLoaded = true"
+						/>
 						<XAudioVisualizer
 							v-else-if="content.type === 'audio' && !prefer.s.useNativeUiForVideoAudioPlayer"
 							ref="audioVisualizer"
@@ -205,6 +214,7 @@ import { computed, nextTick, ref, useTemplateRef, markRaw, watch, provide, onBef
 import XControl from './MkLightbox.item.controls.vue';
 import XFileInfo from './MkLightbox.item.fileinfo.vue';
 import type XAudioVisualizer__TypeReferenceOnly from './MkLightbox.item.audio-visualizer.vue';
+import type XAudioButterchurnType from './MkLightbox.item.audio-butterchurn.vue';
 import type { MenuItem } from '@/types/menu.js';
 import MkBlurhash from '@/components/MkBlurhash.vue';
 import { DI } from '@/di.js';
@@ -235,6 +245,7 @@ const emit = defineEmits<{
 }>();
 
 const XAudioVisualizer = defineAsyncComponent(() => import('./MkLightbox.item.audio-visualizer.vue'));
+const XAudioButterchurn = defineAsyncComponent(() => import('./MkLightbox.item.audio-butterchurn.vue'));
 
 // 一回のビューワー操作内では状態を維持するためにmodelで親に伝えて親で状態を保持する
 // TODO: drivefileのproperties側にピクセルアートかどうかのフラグを立ててそちらを元にデフォルトの挙動を決めるようにする
@@ -247,6 +258,7 @@ const thumbnailEl = useTemplateRef('thumbnailEl');
 const videoEl = useTemplateRef('videoEl');
 const audioEl = useTemplateRef('audioEl'); // ネイティブUI時
 const audioVisualizer = useTemplateRef<InstanceType<typeof XAudioVisualizer__TypeReferenceOnly>>('audioVisualizer'); // ネイティブUIじゃない場合
+const audioButterchurn = useTemplateRef<InstanceType<typeof XAudioButterchurnType>>('audioButterchurn'); // ネイティブUIじゃない場合
 const mediaControl = useTemplateRef<InstanceType<typeof XControl>>('mediaControl');
 
 const mediaEl = computed<HTMLVideoElement | HTMLAudioElement | null>(() => {
@@ -255,6 +267,8 @@ const mediaEl = computed<HTMLVideoElement | HTMLAudioElement | null>(() => {
 	} else if (props.content.type === 'audio') {
 		if (prefer.s.useNativeUiForVideoAudioPlayer) {
 			return audioEl.value;
+		} else if (prefer.s['lightBox.soundVisualization'] === 'milkdrop') {
+			return audioButterchurn.value?.audioEl ?? null;
 		} else {
 			return audioVisualizer.value?.audioEl ?? null;
 		}
