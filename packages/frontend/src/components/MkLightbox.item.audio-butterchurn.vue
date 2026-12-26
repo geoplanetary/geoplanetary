@@ -126,7 +126,7 @@ const audioGraph = new class {
 		if (!this.gainNode || !this.audioSource) {
 			return 'disconnected';
 		}
-		return 'idle';
+		return 'running';
 	}
 
 	public get visualizerStatus() {
@@ -162,10 +162,13 @@ const audioGraph = new class {
 	}
 	public connectAudio(el: HTMLAudioElement) {
 		if (!this.audioCtx) {
+			el.volume = props.volume;
 			return;
 		}
 		this.audioSource = this.audioCtx.createMediaElementSource(el);
 		this.gainNode = this.audioCtx.createGain();
+		el.volume = 1;
+		this.gainNode.gain.value = props.volume;
 		if (this.visCtx) {
 			this.visCtx.connectAudio(this.audioSource);
 		}
@@ -364,7 +367,7 @@ const audioGraph = new class {
 }();
 
 watch(() => props.volume, (to) => {
-	if (audioGraph.audioStatus === 'idle') {
+	if (audioGraph.audioStatus === 'running') {
 		audioGraph.gain = to;
 	} else if (audioEl.value) {
 		audioEl.value.volume = to;
