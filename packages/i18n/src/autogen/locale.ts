@@ -6380,7 +6380,7 @@ export interface Locale extends ILocale {
              */
             "sendOnEnter": string;
         };
-        "_lightBox": {
+        "_lightbox": {
             /**
              * 音声に使用するビジュアライザ
              */

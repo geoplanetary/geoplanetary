@@ -1606,7 +1606,7 @@ _settings:
     showSenderName: "送信者の名前を表示"
     sendOnEnter: "Enterで送信"
 
-  _lightBox:
+  _lightbox:
     soundVisualization: "音声に使用するビジュアライザ"
     _soundVisualization:
       default: "Misskey標準"

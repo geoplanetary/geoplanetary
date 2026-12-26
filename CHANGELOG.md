@@ -1,4 +1,7 @@
-## 2026.12.0-geoplanetary.14
+## 2026.12.0-geoplanetary.15
+
+### Note
+- 2026.12.0-geoplanetary.14 は取り下げられました。2026.12.0-geoplanetary.14 にはせず、直接 2026.12.0-geoplanetary.15 へアップデートすることを推奨します。
 
 ### Client
 - Enhance: 音声ファイルのビジュアライゼーションにButterchurnを使用できるように

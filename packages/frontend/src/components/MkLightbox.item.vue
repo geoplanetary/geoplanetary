@@ -112,7 +112,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 							></audio>
 						</div>
 						<XAudioButterchurn
-							v-else-if="content.type === 'audio' && !prefer.s.useNativeUiForVideoAudioPlayer && prefer.s['lightBox.soundVisualization'] === 'milkdrop'"
+							v-else-if="content.type === 'audio' && !prefer.s.useNativeUiForVideoAudioPlayer && prefer.s['lightbox.soundVisualization'] === 'milkdrop'"
 							ref="audioButterchurn"
 							:content="content"
 							:isPlaying="isMediaPlaying"
@@ -267,7 +267,7 @@ const mediaEl = computed<HTMLVideoElement | HTMLAudioElement | null>(() => {
 	} else if (props.content.type === 'audio') {
 		if (prefer.s.useNativeUiForVideoAudioPlayer) {
 			return audioEl.value;
-		} else if (prefer.s['lightBox.soundVisualization'] === 'milkdrop') {
+		} else if (prefer.s['lightbox.soundVisualization'] === 'milkdrop') {
 			return audioButterchurn.value?.audioEl ?? null;
 		} else {
 			return audioVisualizer.value?.audioEl ?? null;

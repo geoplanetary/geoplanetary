@@ -786,79 +786,79 @@ SPDX-License-Identifier: AGPL-3.0-only
 			<template v-if="!useNativeUiForVideoAudioPlayer">
 				<SearchMarker v-slot="slotProps" :keywords="['light', 'box']">
 					<MkFolder :defaultOpen="slotProps.isParentOfTarget">
-						<template #label><SearchLabel>LightBox</SearchLabel><span class="_tips" :style="{verticalAlign: 'middle'}">Geoplanetary unique</span></template>
+						<template #label><SearchLabel>Lightbox</SearchLabel><span class="_tips" :style="{verticalAlign: 'middle'}">Geoplanetary unique</span></template>
 						<template #icon><SearchIcon><i class="ti ti-movie"></i></SearchIcon></template>
 
 						<div class="_gaps_m">
 							<div class="_gaps_s">
 								<SearchMarker :keywords="['sound', 'visualization']">
-									<MkPreferenceContainer k="lightBox.soundVisualization">
+									<MkPreferenceContainer k="lightbox.soundVisualization">
 										<MkRadios
 											v-model="lightbox.soundVisualization.value"
 											:options="[
-												{ value: 'default', label: i18n.ts._settings._lightBox._soundVisualization.default },
-												{ value: 'milkdrop', label: i18n.ts._settings._lightBox._soundVisualization.milkdrop },
+												{ value: 'default', label: i18n.ts._settings._lightbox._soundVisualization.default },
+												{ value: 'milkdrop', label: i18n.ts._settings._lightbox._soundVisualization.milkdrop },
 											]"
 										>
-											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox.soundVisualization }}</SearchLabel></template>
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightbox.soundVisualization }}</SearchLabel></template>
 										</MkRadios>
 									</MkPreferenceContainer>
 								</SearchMarker>
 								<MkInfo v-if="lightbox.soundVisualization.value === 'milkdrop'" warn>
 									<div class="_gaps_s">
-										<div>{{ i18n.ts._settings._lightBox._milkdrop.requirementsWarning }}</div>
-										<div>{{ i18n.ts._settings._lightBox._milkdrop.sensitiveWarning }}</div>
+										<div>{{ i18n.ts._settings._lightbox._milkdrop.requirementsWarning }}</div>
+										<div>{{ i18n.ts._settings._lightbox._milkdrop.sensitiveWarning }}</div>
 									</div>
 								</MkInfo>
 							</div>
 							<div v-if="lightbox.soundVisualization.value === 'milkdrop'" class="_gaps_s">
 								<SearchMarker :keywords="['milkdrop', 'canvas', 'size']">
-									<MkPreferenceContainer k="lightBox.milkdrop.canvasSize">
+									<MkPreferenceContainer k="lightbox.milkdrop.canvasSize">
 										<MkRange v-model="lightbox.milkdrop.canvasSize.value.value" :min="0" :max="48" :step="1" :textConverter="lightbox.milkdrop.canvasSize.text">
-											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.canvasSize }}</SearchLabel></template>
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightbox._milkdrop.canvasSize }}</SearchLabel></template>
 											<template #caption>
-												<div>{{ i18n.ts._settings._lightBox._milkdrop.canvasSizeDescription }}</div>
+												<div>{{ i18n.ts._settings._lightbox._milkdrop.canvasSizeDescription }}</div>
 											</template>
 										</MkRange>
 									</MkPreferenceContainer>
 								</SearchMarker>
 								<SearchMarker :keywords="['milkdrop', 'mesh', 'size']">
-									<MkPreferenceContainer k="lightBox.milkdrop.meshSize">
+									<MkPreferenceContainer k="lightbox.milkdrop.meshSize">
 										<MkRange v-model="lightbox.milkdrop.meshSize.value.value" :min="0" :max="40" :step="1" :textConverter="lightbox.milkdrop.meshSize.text">
-											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.meshSize }}</SearchLabel></template>
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightbox._milkdrop.meshSize }}</SearchLabel></template>
 											<template #caption>
-												<div>{{ i18n.ts._settings._lightBox._milkdrop.meshSizeDescription }}</div>
+												<div>{{ i18n.ts._settings._lightbox._milkdrop.meshSizeDescription }}</div>
 											</template>
 										</MkRange>
 									</MkPreferenceContainer>
 								</SearchMarker>
 								<SearchMarker :keywords="['milkdrop', 'framerate', 'limit']">
-									<MkPreferenceContainer k="lightBox.milkdrop.framerateLimit">
+									<MkPreferenceContainer k="lightbox.milkdrop.framerateLimit">
 										<MkRange v-model="lightbox.milkdrop.framerateLimit.value" :min="0" :max="240" :step="4">
-											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.framerateLimit }}</SearchLabel></template>
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightbox._milkdrop.framerateLimit }}</SearchLabel></template>
 											<template #caption>
-												<div>{{ i18n.ts._settings._lightBox._milkdrop.framerateLimitDescription }}</div>
-												<div>{{ i18n.ts._settings._lightBox._milkdrop.framerateLimitNotice }}</div>
+												<div>{{ i18n.ts._settings._lightbox._milkdrop.framerateLimitDescription }}</div>
+												<div>{{ i18n.ts._settings._lightbox._milkdrop.framerateLimitNotice }}</div>
 											</template>
 										</MkRange>
 									</MkPreferenceContainer>
 								</SearchMarker>
 								<SearchMarker :keywords="['milkdrop', 'preset', 'cycle', 'duration']">
-									<MkPreferenceContainer k="lightBox.milkdrop.cycleDuration">
+									<MkPreferenceContainer k="lightbox.milkdrop.cycleDuration">
 										<MkRange v-model="lightbox.milkdrop.cycleDuration.value" :min="5" :max="60" :step="0.2">
-											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.cycleDuration }}</SearchLabel></template>
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightbox._milkdrop.cycleDuration }}</SearchLabel></template>
 											<template #caption>
-												<div>{{ i18n.ts._settings._lightBox._milkdrop.cycleDurationDescription }}</div>
+												<div>{{ i18n.ts._settings._lightbox._milkdrop.cycleDurationDescription }}</div>
 											</template>
 										</MkRange>
 									</MkPreferenceContainer>
 								</SearchMarker>
 								<SearchMarker :keywords="['milkdrop', 'preset', 'transition', 'duration']">
-									<MkPreferenceContainer k="lightBox.milkdrop.presetTransitionDuration">
+									<MkPreferenceContainer k="lightbox.milkdrop.presetTransitionDuration">
 										<MkRange v-model="lightbox.milkdrop.presetTransitionDuration.value" :min="0" :max="60" :step="0.2">
-											<template #label><SearchLabel>{{ i18n.ts._settings._lightBox._milkdrop.presetTransitionDuration }}</SearchLabel></template>
+											<template #label><SearchLabel>{{ i18n.ts._settings._lightbox._milkdrop.presetTransitionDuration }}</SearchLabel></template>
 											<template #caption>
-												<div>{{ i18n.ts._settings._lightBox._milkdrop.presetTransitionDurationDescription }}</div>
+												<div>{{ i18n.ts._settings._lightbox._milkdrop.presetTransitionDurationDescription }}</div>
 											</template>
 										</MkRange>
 									</MkPreferenceContainer>
@@ -1105,9 +1105,9 @@ const menuStyle = prefer.model('menuStyle');
 const makeEveryTextElementsSelectable = prefer.model('makeEveryTextElementsSelectable');
 
 const lightbox = {
-	soundVisualization: prefer.model('lightBox.soundVisualization'),
+	soundVisualization: prefer.model('lightbox.soundVisualization'),
 	milkdrop: {
-		framerateLimit: prefer.model('lightBox.milkdrop.framerateLimit'),
+		framerateLimit: prefer.model('lightbox.milkdrop.framerateLimit'),
 		canvasSize: (() => {
 			const enc = (v: number) => {
 				const exp = (() => {
@@ -1126,7 +1126,7 @@ const lightbox = {
 				const r = v % 8;
 				return (2 ** exp) * (r + 8);
 			};
-			const b = prefer.model('lightBox.milkdrop.canvasSize');
+			const b = prefer.model('lightbox.milkdrop.canvasSize');
 			return {
 				value: computed({
 					get() { return enc(b.value); },
@@ -1156,7 +1156,7 @@ const lightbox = {
 				const r = v % 8;
 				return (2 ** exp) * (r + 8);
 			};
-			const b = prefer.model('lightBox.milkdrop.meshSize');
+			const b = prefer.model('lightbox.milkdrop.meshSize');
 			return {
 				value: computed({
 					get() { return enc(b.value); },
@@ -1168,8 +1168,8 @@ const lightbox = {
 				},
 			};
 		})(),
-		cycleDuration: prefer.model('lightBox.milkdrop.cycleDuration'),
-		presetTransitionDuration: prefer.model('lightBox.milkdrop.presetTransitionDuration'),
+		cycleDuration: prefer.model('lightbox.milkdrop.cycleDuration'),
+		presetTransitionDuration: prefer.model('lightbox.milkdrop.presetTransitionDuration'),
 	},
 };
 
