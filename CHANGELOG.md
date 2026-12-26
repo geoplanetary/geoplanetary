@@ -1,4 +1,4 @@
-## 2026.11.0-geoplanetary.14
+## 2026.12.0-geoplanetary.14
 
 ### Client
 - Enhance: 音声ファイルのビジュアライゼーションにButterchurnを使用できるように
