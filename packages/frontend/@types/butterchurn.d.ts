@@ -31,10 +31,15 @@ declare module 'butterchurn' {
 	export default {
 		default: class Butterchurn {
 			static createVisualizer(context: AudioContext, canvas: HTMLCanvasElement, opts: {
-				width?: number;
-				height?: number;
-				deterministic?: boolean;
-				testMode?: boolean;
+			width?: number; // default: 1200
+			height?: number; // default: 900
+			mesh_width?: number; // default: 48
+			mesh_height?: number; // default: 36
+			pixelRatio?: number; // default: window.devicePixelRatio ?? 1
+			textureRatio?: number; // default: 1
+			outputFXAA?: boolean; // default: false
+			deterministic?: boolean;
+			testMode?: boolean;
 			}): Visualizer;
 		}
 	}
